@@ -880,52 +880,14 @@ namespace maix::display
                 case image::FMT_RGB888:
                 case image::FMT_YVU420SP:
                 case image::FMT_YUV420SP:
+                case image::FMT_BGRA8888:
+                case image::FMT_RGBA8888:
                     if (err::ERR_NONE != __vo->push(this->_layer, this->_ch, output_frame)) {
                         log::warn("There's a problem with vo, but if it's just logging during exit, you can disregard it.");
                         ret = err::ERR_RUNTIME;
                         goto _exit;
                     }
                     break;
-                case image::FMT_BGRA8888:
-                {
-                    int width = input_img->width(), height = input_img->height();
-                    image::Image *rgb = new image::Image(width, height, image::FMT_RGB888);
-                    uint8_t *src = (uint8_t *)input_img->data(), *dst = (uint8_t *)rgb->data();
-                    for (int i = 0; i < height; i ++) {
-                        for (int j = 0; j < width; j ++) {
-                            dst[(i * width + j) * 3 + 0] = src[(i * width + j) * 4 + 2];
-                            dst[(i * width + j) * 3 + 1] = src[(i * width + j) * 4 + 1];
-                            dst[(i * width + j) * 3 + 2] = src[(i * width + j) * 4 + 0];
-                        }
-                    }
-                    if (0 != __vo->push(this->_layer, this->_ch, output_frame)) {
-                        log::warn("There's a problem with vo, but if it's just logging during exit, you can disregard it.");
-                        ret = err::ERR_RUNTIME;
-                        goto _exit;
-                    }
-                    delete rgb;
-                    break;
-                }
-                case image::FMT_RGBA8888:
-                {
-                    int width = input_img->width(), height = input_img->height();
-                    image::Image *rgb = new image::Image(width, height, image::FMT_RGB888);
-                    uint8_t *src = (uint8_t *)input_img->data(), *dst = (uint8_t *)rgb->data();
-                    for (int i = 0; i < height; i ++) {
-                        for (int j = 0; j < width; j ++) {
-                            dst[(i * width + j) * 3 + 0] = src[(i * width + j) * 4 + 0];
-                            dst[(i * width + j) * 3 + 1] = src[(i * width + j) * 4 + 1];
-                            dst[(i * width + j) * 3 + 2] = src[(i * width + j) * 4 + 2];
-                        }
-                    }
-                    if (0 != __vo->push(this->_layer, this->_ch, output_frame)) {
-                        log::warn("There's a problem with vo, but if it's just logging during exit, you can disregard it.");
-                        ret = err::ERR_RUNTIME;
-                        goto _exit;
-                    }
-                    delete rgb;
-                    break;
-                }
                 default:
                     log::error("display layer 0 not support format: %d\n", format);
                     ret = err::ERR_RUNTIME;
