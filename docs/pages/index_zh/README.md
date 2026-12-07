@@ -340,7 +340,8 @@ namespace maix::uart {
 | **Bilibili**| 在 Bilibili 上搜索 `MaixCAM` 或 `MaixPy` |
 | **讨论**| [maixhub.com/discussion](https://maixhub.com/discussion) |
 | **MaixCDK 问题**| [github.com/sipeed/MaixPy/issues](https://github.com/sipeed/MaixCDK/issues) |
-| **Telegram**| [t.me/maixpy](https://t.me/maixpy) |
+| **Telegram**| [t.me/sipeed](https://t.me/sipeed) |
+| **Discord Sipeed Lab**| [discord.gg/V4sAZ9XWpN](https://discord.gg/V4sAZ9XWpN) |
 | **QQ 群**| 862340358 |
 
 </div>

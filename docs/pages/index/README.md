@@ -340,7 +340,8 @@ No need for AI expertise or expensive training equipment, train models with one 
 | **Bilibili**| Search for `MaixCAM` or `MaixPy` on Bilibili |
 | **Discussion**| [maixhub.com/discussion](https://maixhub.com/discussion) |
 | **MaixCDK issues**| [github.com/sipeed/MaixPy/issues](https://github.com/sipeed/MaixCDK/issues) |
-| **Telegram**| [t.me/maixpy](https://t.me/maixpy) |
+| **Telegram**| [t.me/sipeed](https://t.me/sipeed) |
+| **Discord Sipeed Lab**| [discord.gg/V4sAZ9XWpN](https://discord.gg/V4sAZ9XWpN) |
 | **QQ Group**| 862340358 |
 
 </div>
